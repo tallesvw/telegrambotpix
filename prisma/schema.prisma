@@ -1,0 +1,28 @@
+generator client {
+  provider = "prisma-client-js"
+  output = "../node_modules/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+enum PaymentStatus {
+  PENDING
+  PAID
+  CANCELLED
+}
+
+model Payment {
+  id             String        @id @default(uuid())
+  referenceId    String        @unique
+  telegramUserId Int
+  username       String?
+  value          Float
+  status         PaymentStatus @default(PENDING)
+  inviteLink     String?
+  usedInvite     Boolean       @default(false)
+  CreatedAt      DateTime      @default(now())
+  paidAt         DateTime?
+}
