@@ -1,7 +1,7 @@
 import { Telegraf } from "telegraf";
 import { prisma } from "../prisma";
 
-export const bot = new Telegraf(process.env.BOT_TOKEN!);
+export const bot = new Telegraf(process.env.TELEGRAM_BOT_TOKEN!);
 
 bot.on("chat_member", async (ctx) => {
   const update = ctx.update.chat_member;
